@@ -17,5 +17,10 @@ public class Enemy : MonoBehaviour
     {
         Vector3 lookDirection = (Player.transform.position - transform.position).normalized;    
         EnemyRb.AddForce(lookDirection * Speed);
+
+        if (transform.position.y < -10)
+        {
+            Destroy(gameObject);
+        }
     }
 }
